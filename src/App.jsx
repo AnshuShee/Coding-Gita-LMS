@@ -7,6 +7,7 @@ import Attendance from './Pages/Attendance';
 import ApplyLeave from './Pages/ApplyLeave';
 import Profile from './Pages/Profile';
 import Calendar from './Pages/Calendar';
+import Chat from './Pages/Chat';
 
 const Placeholder = ({ title }) => (
   <div className="flex h-screen items-center justify-center bg-[#080808] text-white">
@@ -23,7 +24,7 @@ function App() {
       <Route path="/student/attendance" element={<Attendance />} />
       <Route path="/student/profile" element={<Profile />} />
       <Route path="/student/calendar" element={<Calendar />} />
-      <Route path="/student/chat" element={<Placeholder title="Chat" />} />
+      <Route path="/student/chat" element={<Chat />} />
       
       <Route path="/student/semester-attendance" element={<Placeholder title="Semester Attendance" />} />
       <Route path="/student/feedback" element={<Placeholder title="Feedback" />} />

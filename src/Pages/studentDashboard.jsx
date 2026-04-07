@@ -3,25 +3,26 @@ import Navbar from '../components/Navbar';
 
 export default function StudentDashboard() {
   const user = {
-    name: "Shee Anshu Swapan Kumar",
-    email: "anshu.shee.cg@gmail.com",
-    mobile: "9879975142",
+    name: "SHEE ANSHU SWAPANKUMAR",
+    email: "anshushee@gmail.com",
+    mobile: "7113204979",
     dob: "N/A",
     university: "SUxCG 702",
     uid: "108578",
+    avatar: "https://res.cloudinary.com/dhnczdpqj/image/upload/v1773738246/3504a569-8920-401c-a6f6-7c7350973141_xfuttq.png"
   };
 
   const attendance = {
-    present: 151,
-    total: 208,
+    present: 155,
+    total: 212,
     bonus: 3,
     target: 75,
-    startDate: "29/01/2026",
-    endDate: "30/06/2026",
+    startDate: "1/29/2026",
+    endDate: "6/30/2026",
   };
 
   const percentage = Math.round((attendance.present / attendance.total) * 100);
-  const barColor = percentage < attendance.target ? 'bg-yellow-500' : 'bg-green-500';
+  const barColor = 'bg-[#fbbf24]'; // Specifically matching the yellow in the screenshot
 
   const subjects = [
     { id: "SU11",   name: "GIT & GITHUB" },
@@ -30,8 +31,8 @@ export default function StudentDashboard() {
     { id: "SU14",   name: "UI/UX FIGMA" },
     { id: "SU15",   name: "MATHS" },
     { id: "SU16",   name: "JavaScript" },
-    { id: "SU0208", name: "Industry Readiness 02" },
     { id: "SU0207", name: "Industry Readiness 01" },
+    { id: "SU0208", name: "Industry Readiness 02" },
     { id: "SU0201", name: "ReactJS" },
     { id: "SU0202", name: "NodeJS" },
     { id: "SU0203", name: "NoSQL Database(Mon..." },
@@ -45,144 +46,161 @@ export default function StudentDashboard() {
   const mentor = { name: "Reena", batch: "SUxCG 702" };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-sans">
+    <div className="min-h-screen bg-[#080808] text-[#e0e0e0] font-sans">
       <Navbar />
 
-      <main className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-2.5">
+      <main className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col gap-4">
 
-        <div className="grid grid-cols-3 gap-2.5">
-          <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-3.5">
-            <p className="text-sm text-gray-500 mb-1.5 font-medium">University</p>
-            <p className="text-2xl font-extrabold text-white">{user.university}</p>
+        <div className="grid grid-cols-3 gap-4">
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl px-5 py-5 h-28 flex flex-col justify-between">
+            <p className="text-xs text-gray-500 font-medium">University</p>
+            <p className="text-2xl font-bold text-white mb-2">{user.university}</p>
           </div>
-          <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-3.5">
-            <p className="text-sm text-gray-500 mb-1.5 font-medium">UID</p>
-            <p className="text-2xl font-extrabold text-white">{user.uid}</p>
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl px-5 py-5 h-28 flex flex-col justify-between">
+            <p className="text-xs text-gray-500 font-medium tracking-wide">UID</p>
+            <p className="text-2xl font-bold text-white mb-2">{user.uid}</p>
           </div>
-          <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-3.5">
-            <p className="text-sm text-gray-500 mb-1.5 font-medium">Subjects</p>
-            <p className="text-2xl font-extrabold text-white">{subjects.length}</p>
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl px-5 py-5 h-28 flex flex-col justify-between">
+            <p className="text-xs text-gray-500 font-medium tracking-wide">Subjects</p>
+            <p className="text-2xl font-bold text-white mb-2">{subjects.length}</p>
           </div>
         </div>
 
         {/* ── ATTENDANCE BAR ── */}
-        <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-4">
-          <div className="flex justify-between items-center mb-2.5">
-            <div className="flex items-center gap-2.5">
-              <span className="text-base font-bold text-white">Semester 2 Attendance</span>
-              <span className="bg-[#1e3a8a] text-[#60a5fa] text-xs font-bold px-2 py-0.5 rounded border border-[#1e40af]">+{attendance.bonus} Bonus</span>
-              <span className="bg-[#2e1065] text-[#a78bfa] text-xs font-bold px-2 py-0.5 rounded border border-[#4c1d95]">{attendance.target} %</span>
+        <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl px-6 py-6">
+          <div className="flex justify-between items-center mb-5">
+            <div className="flex items-center gap-3">
+              <span className="text-sm font-bold text-white">Semester 2 Attendance</span>
+              <span className="bg-[#1e1b4b] text-[#818cf8] text-[10px] uppercase font-bold px-2 py-1 rounded border border-[#312e81]">+{attendance.bonus} Bonus</span>
+              <span className="bg-[#2e1065] text-[#a78bfa] text-[10px] uppercase font-bold px-2 py-1 rounded border border-[#4c1d95]">{attendance.target} %</span>
             </div>
-            <span className="text-sm font-bold text-gray-400">{percentage}%</span>
+            <span className="text-xs font-bold text-gray-500">{percentage}%</span>
           </div>
-          <div className="w-full h-1.5 bg-[#222] rounded-full overflow-hidden">
+          <div className="w-full h-2.5 bg-[#1a1a1a] rounded-full overflow-hidden mb-3">
             <div className={`h-full ${barColor} rounded-full`} style={{ width: `${percentage}%` }} />
           </div>
-          <div className="flex justify-between mt-2">
-            <span className="text-sm text-gray-500">Present {attendance.present} / {attendance.total} marked sessions</span>
-            <span className="text-sm text-gray-500">{attendance.startDate} – {attendance.endDate}</span>
+          <div className="flex justify-between items-center">
+            <span className="text-[11px] text-gray-500 font-medium">Present {attendance.present} / {attendance.total} marked sessions</span>
+            <span className="text-[11px] text-gray-500 font-medium">{attendance.startDate} - {attendance.endDate}</span>
           </div>
         </div>
 
-        <div className="grid gap-2.5" style={{ gridTemplateColumns: '2fr 5fr' }}>
+        <div className="grid gap-4" style={{ gridTemplateColumns: 'minmax(300px, 1fr) 2fr' }}>
 
           {/* LEFT: Profile Card */}
-          <div className="bg-[#141414] border border-[#222] rounded-xl p-4 self-start">
-            <div className="flex items-center gap-3.5 mb-3.5">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-base font-extrabold text-white shrink-0">
-                AS
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-6 h-full self-start min-h-[300px]">
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-14 h-14 rounded-full overflow-hidden border border-[#222]">
+                <img 
+                  src={user.avatar} 
+                  alt="Profile" 
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div>
-                <p className="text-[15px] font-extrabold text-white leading-snug">{user.name}</p>
-                <p className="text-sm text-gray-500 mt-1">{user.email}</p>
+              <div className="flex flex-col">
+                <p className="text-sm font-bold text-white leading-tight">{user.name}</p>
+                <p className="text-[11px] text-gray-500 mt-1">{user.email}</p>
               </div>
             </div>
-            <div className="flex flex-col gap-3.5">
+            <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">Mobile</span>
-                <span className="text-sm text-gray-300 font-semibold">{user.mobile}</span>
+                <span className="text-xs text-gray-500">Mobile</span>
+                <span className="text-xs text-gray-300 font-semibold">{user.mobile}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">DOB</span>
-                <span className="text-sm text-gray-300 font-semibold">{user.dob}</span>
+                <span className="text-xs text-gray-500">DOB</span>
+                <span className="text-xs text-gray-300 font-semibold">{user.dob}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-500">University</span>
-                <span className="text-sm text-white font-extrabold">{user.university}</span>
+              <div className="flex justify-between items-center pt-2">
+                <span className="text-xs text-gray-500">University</span>
+                <span className="text-xs text-white font-bold">{user.university}</span>
               </div>
             </div>
           </div>
 
 
-          <div className="bg-[#141414] border border-[#222] rounded-xl p-4">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-[15px] font-bold text-white">Subjects</h2>
-              <button className="text-sm text-gray-500 hover:text-white transition-colors bg-transparent border-none cursor-pointer">View attendance</button>
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-sm font-bold text-white tracking-wide">Subjects</h2>
+              <button className="text-[11px] text-gray-500 hover:text-white transition-colors bg-transparent border-none cursor-pointer">View attendance</button>
             </div>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-3">
               {subjects.map((sub) => (
-                <div key={sub.id} className="bg-[#0f0f0f] border border-[#222] rounded-lg px-3.5 py-2.5 cursor-pointer hover:border-gray-600 transition-colors">
-                  <span className="text-sm text-[#c8c8c8] font-medium">{sub.id} – {sub.name}</span>
+                <div key={sub.id} className="bg-[#0a0a0a] border border-[#222] rounded-lg px-4 py-3 cursor-pointer hover:border-[#444] transition-all group">
+                  <span className="text-[11px] text-gray-400 group-hover:text-white font-medium">{sub.id} - {sub.name}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* ── MENTORS ── */}
-        <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-4">
-          <h2 className="text-[15px] font-bold text-white mb-3">Mentors</h2>
-          <div className="flex items-center gap-3.5 bg-[#0f0f0f] border border-[#222] rounded-xl px-4 py-3 w-fit">
-            <div className="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center text-white font-extrabold text-base shrink-0">
-              R
+        {/* ── BOTTOM GRID ── */}
+        <div className="grid grid-cols-2 gap-4">
+          {/* MENTORS */}
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-6">
+            <h2 className="text-sm font-bold text-white mb-6 tracking-wide">Mentors</h2>
+            <div className="flex items-center gap-4 bg-[#0a0a0a] border border-[#222] rounded-xl px-5 py-4 w-fit hover:border-[#444] transition-all cursor-pointer">
+              <div className="w-12 h-12 rounded-full bg-teal-600 flex items-center justify-center text-white font-bold text-lg shrink-0 shadow-lg shadow-teal-900/20">
+                R
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white">{mentor.name}</p>
+                <p className="text-[11px] text-gray-500 mt-1">{mentor.batch}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-[15px] font-bold text-white">{mentor.name}</p>
-              <p className="text-sm text-gray-500 mt-0.5">{mentor.batch}</p>
+          </div>
+
+          {/* ASSIGNMENTS */}
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-6 flex flex-col justify-between">
+            <div className="flex justify-between items-center mb-6">
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-bold text-white tracking-wide">Assignments</h2>
+                <span className="text-[10px] text-gray-500 font-bold bg-[#1a1a1a] px-2 py-0.5 rounded border border-[#222]">(0/0 - 0%)</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="text-[11px] text-gray-500 font-medium tracking-tight">Pending: 0</span>
+                <button className="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold bg-transparent border-none cursor-pointer">View all</button>
+              </div>
+            </div>
+            <div className="bg-[#0a0a0a] border border-[#222] border-dashed rounded-xl py-8 flex flex-col items-center justify-center gap-2">
+              <p className="text-xs text-gray-400 font-medium">No pending assignments. Great job!</p>
             </div>
           </div>
         </div>
 
-        {/* ── ASSIGNMENTS ── */}
-        <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-4">
-          <div className="flex justify-between items-center mb-3">
-            <div className="flex items-center gap-2">
-              <h2 className="text-[15px] font-bold text-white">Assignments</h2>
-              <span className="text-sm text-gray-500">(0/0 - 0%)</span>
+        {/* ── EVENTS & QUICK ACTIONS ── */}
+        <div className="grid grid-cols-2 gap-4">
+          {/* UPCOMING EVENTS */}
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-sm font-bold text-white tracking-wide">Upcoming Events</h2>
+              <div className="flex items-center gap-4">
+                <span className="text-[11px] text-gray-500 font-medium">0 shown</span>
+                <button className="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold bg-transparent border-none cursor-pointer">View all</button>
+              </div>
             </div>
-            <div className="flex items-center gap-3.5">
-              <span className="text-sm text-gray-500">Pending: 0</span>
-              <button className="text-sm text-blue-500 hover:underline bg-transparent border-none cursor-pointer">View all</button>
+            <div className="bg-[#0a0a0a] border border-[#222] border-dashed rounded-xl py-8 flex flex-col items-center justify-center">
+              <p className="text-xs text-gray-400 font-medium">No upcoming events.</p>
             </div>
           </div>
-          <p className="text-[15px] text-gray-500">No pending assignments. Great job!</p>
-        </div>
 
-        {/* ── UPCOMING EVENTS ── */}
-        <div className="bg-[#141414] border border-[#222] rounded-xl px-5 py-4">
-          <div className="flex justify-between items-center mb-3">
-            <h2 className="text-[15px] font-bold text-white">Upcoming Events</h2>
-            <div className="flex items-center gap-3.5">
-              <span className="text-sm text-gray-500">0 shown</span>
-              <button className="text-sm text-blue-500 hover:underline bg-transparent border-none cursor-pointer">View all</button>
+          {/* QUICK ACTIONS */}
+          <div className="bg-[#111111] border border-[#1f1f1f] rounded-xl p-6">
+            <h2 className="text-sm font-bold text-white mb-6 tracking-wide">Quick Actions</h2>
+            <div className="grid grid-cols-3 gap-3">
+              <div className="bg-[#0a0a0a] border border-[#222] rounded-xl px-4 py-4 cursor-pointer hover:border-[#444] transition-all flex flex-col gap-2 group">
+                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Need help?</p>
+                <p className="text-[11px] font-bold text-gray-300 group-hover:text-white">Contact <span className="text-indigo-400">mentor</span></p>
+              </div>
+              <div className="bg-[#0a0a0a] border border-[#222] rounded-xl px-4 py-4 cursor-pointer hover:border-[#444] transition-all flex flex-col gap-2 group">
+                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Timetable</p>
+                <p className="text-[11px] font-bold text-gray-300 group-hover:text-white">Check classes</p>
+              </div>
+              <div className="bg-[#0a0a0a] border border-[#222] rounded-xl px-4 py-4 cursor-pointer hover:border-[#444] transition-all flex flex-col gap-2 group">
+                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Chat</p>
+                <p className="text-[11px] font-bold text-gray-300 group-hover:text-white">View Groups</p>
+              </div>
             </div>
-          </div>
-          <p className="text-[15px] text-gray-500">No upcoming events.</p>
-        </div>
-
-        {/* ── QUICK ACTIONS ── */}
-        <div className="grid grid-cols-3 gap-2.5">
-          <div className="bg-[#141414] border border-[#222] rounded-xl px-4 py-3 cursor-pointer hover:border-gray-600 transition-colors">
-            <p className="text-xs text-gray-500 mb-1.5">Need help?</p>
-            <p className="text-sm font-bold text-white">Contact your <span className="text-blue-400">mentor</span></p>
-          </div>
-          <div className="bg-[#141414] border border-[#222] rounded-xl px-4 py-3 cursor-pointer hover:border-gray-600 transition-colors">
-            <p className="text-xs text-gray-500 mb-1.5">Timetable</p>
-            <p className="text-sm font-bold text-white">Check classes <span className="text-xs text-gray-500 font-normal">(coming soon)</span></p>
-          </div>
-          <div className="bg-[#141414] border border-[#222] rounded-xl px-4 py-3 cursor-pointer hover:border-gray-600 transition-colors">
-            <p className="text-xs text-gray-500 mb-1.5">Chat</p>
-            <p className="text-sm font-bold text-white">View Chat Groups</p>
           </div>
         </div>
 
